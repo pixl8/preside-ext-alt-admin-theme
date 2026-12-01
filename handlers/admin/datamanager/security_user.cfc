@@ -6,6 +6,7 @@ component extends="preside.system.base.EnhancedDataManagerBase" {
 	property name="loginService"         inject="LoginService";
 	property name="notificationService"  inject="NotificationService";
 	property name="permissionsCache"     inject="cachebox:PermissionsCache";
+	property name="formsService"         inject="formsService";
 
 	variables.permissionBase = "usermanager";
 
@@ -379,6 +380,19 @@ component extends="preside.system.base.EnhancedDataManagerBase" {
 		return "";
 	}
 
+	private string function getAddRecordFormName( event, rc, prc, args={} ) {
+		var defaultFormName                   = "preside-objects.security_user.admin.add";
+		var passwordLoginRestrictionFormName  = "preside-objects.security_user.admin.add.passwordLoginRestricted";
+		var passwordLoginRestrictionAvailable = formsService.formExists( passwordLoginRestrictionFormName );
+		var passwordLoginRestricted           = passwordLoginRestrictionAvailable && !loginService.canEditAllowPasswordLoginForUser( userId="" );
+
+		if ( passwordLoginRestricted ) {
+			return formsService.getMergedFormName( defaultFormName, passwordLoginRestrictionFormName );
+		}
+
+		return defaultFormName;
+	}
+
 	private void function postAddRecordAction( event, rc, prc, args={} ) {
 		if ( isTrue( args.formData.send_welcome ?: "" ) ) {
 			var userId = args.newId ?: "";
@@ -394,6 +408,19 @@ component extends="preside.system.base.EnhancedDataManagerBase" {
 				, detail   = queryRowToStruct( securityUser )
 			);
 		}
+	}
+
+	private string function getEditRecordFormName( event, rc, prc, args={} ) {
+		var defaultFormName                   = "preside-objects.security_user.admin.edit";
+		var passwordLoginRestrictionFormName  = "preside-objects.security_user.admin.edit.passwordLoginRestricted";
+		var passwordLoginRestrictionAvailable = formsService.formExists( passwordLoginRestrictionFormName );
+		var passwordLoginRestricted           = passwordLoginRestrictionAvailable && !loginService.canEditAllowPasswordLoginForUser( userId="" );
+
+		if ( passwordLoginRestricted ) {
+			return formsService.getMergedFormName( defaultFormName, passwordLoginRestrictionFormName );
+		}
+
+		return defaultFormName;
 	}
 
 	private void function preRenderEditRecordForm( event, rc, prc, args={} ) {
