@@ -10,7 +10,7 @@ component extends="preside.system.base.EnhancedDataManagerBase" {
 
 	variables.permissionBase = "usermanager";
 
-	variables.infoCol1 = [ "language", "twoFactorAuth" ];
+	variables.infoCol1 = [ "language", "twoFactorAuth", "allowedPasswordLogin" ];
 	variables.infoCol2 = [ "lastLoggedIn", "lastLoggedOut", "lastActive" ];
 
 	variables.tabs = [ "dashboard", "groups", "notifications" ];
@@ -212,6 +212,15 @@ component extends="preside.system.base.EnhancedDataManagerBase" {
 				  uri  = "preside-objects.security_user:infocard.two_step_auth_key_in_use.label"
 				, data = [ renderContent( renderer="TwoFactorAuth", data=args.record.has_two_step_auth ) ]
 			)#';
+		}
+
+		return "";
+	}
+
+	private string function _infoCardAllowedPasswordLogin( event, rc, prc, args={} ) {
+		if ( getPresideObject( "security_user" ).fieldExists( "allow_password_login" ) ) {
+			var allowed = loginService.canEditAllowPasswordLoginForUser( userId=args.record.id ) && IsTrue( args.record.allow_password_login ?: "" );
+			return '<i class="fa fa-fw fa-key grey"></i> #translateResource( uri="preside-objects.security_user:infocard.allowed_password_login.label.#( allowed ? "enabled" : "disabled" )#" )#';
 		}
 
 		return "";
