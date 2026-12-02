@@ -6,10 +6,11 @@ component extends="preside.system.base.EnhancedDataManagerBase" {
 	property name="loginService"         inject="LoginService";
 	property name="notificationService"  inject="NotificationService";
 	property name="permissionsCache"     inject="cachebox:PermissionsCache";
+	property name="formsService"         inject="formsService";
 
 	variables.permissionBase = "usermanager";
 
-	variables.infoCol1 = [ "language", "twoFactorAuth" ];
+	variables.infoCol1 = [ "language", "twoFactorAuth", "allowedPasswordLogin" ];
 	variables.infoCol2 = [ "lastLoggedIn", "lastLoggedOut", "lastActive" ];
 
 	variables.tabs = [ "dashboard", "groups", "notifications" ];
@@ -216,6 +217,15 @@ component extends="preside.system.base.EnhancedDataManagerBase" {
 		return "";
 	}
 
+	private string function _infoCardAllowedPasswordLogin( event, rc, prc, args={} ) {
+		if ( getPresideObject( "security_user" ).fieldExists( "allow_password_login" ) ) {
+			var allowed = loginService.canEditAllowPasswordLoginForUser( userId=args.record.id ) && IsTrue( args.record.allow_password_login ?: "" );
+			return '<i class="fa fa-fw fa-key grey"></i> #translateResource( uri="preside-objects.security_user:infocard.allowed_password_login.label.#( allowed ? "enabled" : "disabled" )#" )#';
+		}
+
+		return "";
+	}
+
 	private string function _infoCardLastLoggedIn( event, rc, prc, args={} ) {
 		return '<i class="fa fa-fw fa-sign-in grey"></i> #translateResource( uri="preside-objects.security_user:infocard.last_logged_in.label", data=[ renderContent( renderer="DateTime", data=args.record.last_logged_in, context="relative" ) ] )#';
 	}
@@ -379,6 +389,19 @@ component extends="preside.system.base.EnhancedDataManagerBase" {
 		return "";
 	}
 
+	private string function getAddRecordFormName( event, rc, prc, args={} ) {
+		var defaultFormName                   = "preside-objects.security_user.admin.add";
+		var passwordLoginRestrictionFormName  = "preside-objects.security_user.admin.add.passwordLoginRestricted";
+		var passwordLoginRestrictionAvailable = formsService.formExists( passwordLoginRestrictionFormName );
+		var passwordLoginRestricted           = passwordLoginRestrictionAvailable && !loginService.canEditAllowPasswordLoginForUser( userId="" );
+
+		if ( passwordLoginRestricted ) {
+			return formsService.getMergedFormName( defaultFormName, passwordLoginRestrictionFormName );
+		}
+
+		return defaultFormName;
+	}
+
 	private void function postAddRecordAction( event, rc, prc, args={} ) {
 		if ( isTrue( args.formData.send_welcome ?: "" ) ) {
 			var userId = args.newId ?: "";
@@ -394,6 +417,19 @@ component extends="preside.system.base.EnhancedDataManagerBase" {
 				, detail   = queryRowToStruct( securityUser )
 			);
 		}
+	}
+
+	private string function getEditRecordFormName( event, rc, prc, args={} ) {
+		var defaultFormName                   = "preside-objects.security_user.admin.edit";
+		var passwordLoginRestrictionFormName  = "preside-objects.security_user.admin.edit.passwordLoginRestricted";
+		var passwordLoginRestrictionAvailable = formsService.formExists( passwordLoginRestrictionFormName );
+		var passwordLoginRestricted           = passwordLoginRestrictionAvailable && !loginService.canEditAllowPasswordLoginForUser( userId="" );
+
+		if ( passwordLoginRestricted ) {
+			return formsService.getMergedFormName( defaultFormName, passwordLoginRestrictionFormName );
+		}
+
+		return defaultFormName;
 	}
 
 	private void function preRenderEditRecordForm( event, rc, prc, args={} ) {
