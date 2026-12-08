@@ -219,7 +219,7 @@ component extends="preside.system.base.EnhancedDataManagerBase" {
 
 	private string function _infoCardAllowedPasswordLogin( event, rc, prc, args={} ) {
 		if ( getPresideObject( "security_user" ).fieldExists( "allow_password_login" ) ) {
-			var allowed = loginService.canEditAllowPasswordLoginForUser( userId=args.record.id ) && IsTrue( args.record.allow_password_login ?: "" );
+			var allowed = loginService.isPasswordLoginAllowedForUser( userRecord=args.record );
 			return '<i class="fa fa-fw fa-key grey"></i> #translateResource( uri="preside-objects.security_user:infocard.allowed_password_login.label.#( allowed ? "enabled" : "disabled" )#" )#';
 		}
 
