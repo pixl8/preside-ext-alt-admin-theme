@@ -188,10 +188,9 @@ component extends="preside.system.base.AdminHandler" {
 			return true;
 		}
 
-		return formsService.userCanAccessForm(
-			  formName                 = arguments.category.getForm()
-			, allowedIfNoPermissionKey = false
-		);
+		var formPermissionKey = Trim( formsService.getForm( formName=arguments.category.getForm() ).permissionKey ?: "" );
+
+		return !isEmptyString( formPermissionKey ) && hasCmsPermission( permissionKey=formPermissionKey );
 	}
 
 	private void function _loadVariables( event, rc, prc ) {
@@ -232,6 +231,10 @@ component extends="preside.system.base.AdminHandler" {
 				_loadVariables( argumentCollection=arguments );
 			}
 
+			if ( !_userCanAccessCategory( argumentCollection=arguments, category=prc.category ) ) {
+				return items;
+			}
+
 			var formName       = prc.tenancyConfig ? prc.category.getSiteForm() : prc.category.getForm()
 			var formDefinition = formsService.getForm( formName=formName );
 
@@ -241,7 +244,6 @@ component extends="preside.system.base.AdminHandler" {
 					, link          = event.buildAdminLink( linkTo="sysConfigManager.editConfig", queryString="category=#args.categoryId#&tab=#formTab.id#" )
 					, title         = translateResource( uri="#formDefinition.i18nBaseUri#tab.#formTab.id#.title"    , defaultValue=formTab.id )
 					, icon          = translateResource( uri="#formDefinition.i18nBaseUri#tab.#formTab.id#.iconClass", defaultValue="" )
-					, permissionKey = "systemConfiguration.manage"
 				} );
 			}
 		}
