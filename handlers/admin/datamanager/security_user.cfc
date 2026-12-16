@@ -423,7 +423,7 @@ component extends="preside.system.base.EnhancedDataManagerBase" {
 		var defaultFormName                   = "preside-objects.security_user.admin.edit";
 		var passwordLoginRestrictionFormName  = "preside-objects.security_user.admin.edit.passwordLoginRestricted";
 		var passwordLoginRestrictionAvailable = formsService.formExists( passwordLoginRestrictionFormName );
-		var passwordLoginRestricted           = passwordLoginRestrictionAvailable && !loginService.canEditAllowPasswordLoginForUser( userId="" );
+		var passwordLoginRestricted           = passwordLoginRestrictionAvailable && !loginService.canEditAllowPasswordLoginForUser( userId=prc.recordId );
 
 		if ( passwordLoginRestricted ) {
 			return formsService.getMergedFormName( defaultFormName, passwordLoginRestrictionFormName );
