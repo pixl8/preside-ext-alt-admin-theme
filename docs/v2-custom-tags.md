@@ -523,10 +523,19 @@ Progress track with optional footer. Self-closing.
 
 | Attribute | Default | Notes |
 |-----------|---------|--------|
+| `id` | `""` | On the root element |
+| `progressId` | `""` | On the `role="progressbar"` fill element |
 | `progress` | `0` | Clamped 0–100 |
 | `label` | `""` | |
 | `value` | `""` | Display string (not the numeric progress) |
-| `skin` | `primary` | `primary`, `secondary`, `tertiary` |
+| `skin` | `primary` | `primary`, `secondary`, `tertiary`, `success`, `warning`, `danger` |
+| `animation` | `""` | `stripes`: moving stripes on the fill, to show work is in progress. Stops under `prefers-reduced-motion` |
+
+To update the bar from script, give it a `progressId` and set that element's `width` and `aria-valuenow`.
+
+```html
+<cf_adminui_progress_bar progressId="job-progress" progress="40" skin="success" animation="stripes" />
+```
 
 ---
 
