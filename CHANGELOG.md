@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.5.13
+
+* Support for upcoming Preside core admin login hardening work
+* Progress bar component enhancements
+* fill grids and indedpendent scrolling columns
+
 ## v1.5.12
 
 * Text overflow fix in v2 panels
