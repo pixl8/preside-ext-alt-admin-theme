@@ -13,11 +13,14 @@
 	}
 </cfscript>
 <cfoutput>
-	<cfif ListFindNoCase( "LOGIN_FAILED,FIRST_TIME_USER_SETUP,PASSWORD_RESET", message )>
+	<cfif ListFindNoCase( "LOGIN_FAILED,LOGIN_LOCKED,FIRST_TIME_USER_SETUP,PASSWORD_RESET", message )>
 		<div class="p-login__body-notification">
 			<cfswitch expression="#message#">
 				<cfcase value="LOGIN_FAILED">
 					<cf_adminui_alert type="danger" text="#translateResource( 'cms:login.failed.error' )#" />
+				</cfcase>
+				<cfcase value="LOGIN_LOCKED">
+					<cf_adminui_alert type="danger" text="#translateResource( 'cms:login.locked.error' )#" />
 				</cfcase>
 				<cfcase value="FIRST_TIME_USER_SETUP">
 					<cf_adminui_alert type="success" text="#translateResource( 'cms:login.user.setup.confirmation' )#" />
