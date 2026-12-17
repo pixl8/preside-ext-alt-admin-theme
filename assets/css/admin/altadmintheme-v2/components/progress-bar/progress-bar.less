@@ -6,31 +6,58 @@
 
   &--skin-primary {
     .c-progress-bar__fill {
-      background: @color-primary-100;
+      background-color: @color-primary-100;
     }
   }
 
   &--skin-secondary {
     .c-progress-bar__fill {
-      background: @color-secondary-100;
+      background-color: @color-secondary-100;
     }
   }
 
   &--skin-tertiary {
     .c-progress-bar__fill {
-      background: @color-tertiary-100;
+      background-color: @color-tertiary-100;
+    }
+  }
+
+  &--skin-success {
+    .c-progress-bar__fill {
+      background-color: @color-success-100;
     }
   }
 
   &--skin-warning {
     .c-progress-bar__fill {
-      background: @color-warning-100;
+      background-color: @color-warning-100;
     }
   }
 
   &--skin-danger {
     .c-progress-bar__fill {
-      background: @color-error-100;
+      background-color: @color-error-100;
+    }
+  }
+
+  &--animation-stripes {
+    .c-progress-bar__fill {
+      animation: progress-bar-stripes 1s linear infinite;
+      background-image: linear-gradient(
+        45deg,
+        rgba(255, 255, 255, 0.2) 25%,
+        transparent 25%,
+        transparent 50%,
+        rgba(255, 255, 255, 0.2) 50%,
+        rgba(255, 255, 255, 0.2) 75%,
+        transparent 75%,
+        transparent
+      );
+      background-size: @spacing-4 @spacing-4;
+
+      @media (prefers-reduced-motion: reduce) {
+        animation: none;
+      }
     }
   }
 }
@@ -63,4 +90,13 @@
   color: @text-color-highlight;
   font-size: @font-size-sm;
   font-weight: @font-weight-bold;
+}
+
+@keyframes progress-bar-stripes {
+  from {
+    background-position: @spacing-4 0;
+  }
+  to {
+    background-position: 0 0;
+  }
 }
